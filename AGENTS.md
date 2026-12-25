@@ -18,7 +18,8 @@ Follow these rules to keep the frontend simple, consistent, and aligned with the
 - Do **not** add Zod or additional validation libraries for now.
 - Do **not** add Mongoose/Prisma/PostgreSQL or backend database logic in this repo.
 - Do **not** build the entire application at once.
-- Do **not** add MVP-excluded features (seller earnings/commission, admin commission, wallet/payouts, Stripe Connect, automated payouts).
+- Do **not** add MVP-excluded features (admin commission management, wallet/payouts, Stripe Connect, automated payouts, email verification, separate seller-store collection, product `draft` status).
+- Seller dashboard displays server-computed total sales and earnings after the fixed 10% PixelMart platform fee; do not add wallet/payout UI.
 
 ## 3. Coding Conventions
 - Use **TypeScript** with simple, explicit types. Avoid `any` unless unavoidable.
@@ -48,12 +49,30 @@ Follow these rules to keep the frontend simple, consistent, and aligned with the
 - Avoid premature abstraction: create a helper/component when it removes real duplication.
 
 ## 5. API & Auth Rules
-- Use the central API client for all server communication.
+- Use the central API client for all server communication (REST `/api/v1`, Better Auth at `/api/auth/*`; response `{ success, data, message }` / `{ success, error }`).
 - Include credentials/session handling required by Better Auth.
 - Treat the server as the source of truth for permissions and data.
 - Client-side role checks are for UX only; never rely on them for security.
 - Do not expose secrets in client code. Only `NEXT_PUBLIC_*` env vars may be used in browser-exposed code.
 - For checkout/download actions, call backend endpoints and follow server-provided results/URLs.
+
+### Auth & user management rules
+- Roles are strictly `admin`, `seller`, `buyer`; new users are always `buyer`. Never send or offer role selection from the registration form.
+- Registration fields: required `name`, required valid `email`, required `password` (min 6 chars, at least one uppercase and one lowercase letter), optional profile photo uploaded via backend imgbb endpoint.
+- Validate required fields and password strength on the frontend, display clear inline/toast errors (including duplicate email), show a success toast, auto sign in, and redirect to the Buyer homepage. Do not implement email verification.
+- Seller application: "Become a Seller" modal in the buyer dashboard with required `storeName`, `storeDescription`, `contactInfo`; store name must be unique among approved seller applications/stores (backend-enforced). Store info is kept in the application, separate from the personal profile; no separate seller-store collection.
+- Submitted applications are `pending` (`pending` | `approved` | `rejected`); application status is not a stakeholder role, and submitting never grants Seller permissions. Only Admin approves/rejects; approval changes role to `seller` on the server, rejection retains `buyer`.
+- Do not store imgbb credentials in client code; do not implement a separate auth system or JWT/JWKS.
+
+### Product UI rules
+- Product statuses are `pending`, `approved`, `rejected` (no `draft`); creating a product submits it as `pending`. Only `approved` products appear in public listings/details.
+- Sellers edit/delete only their own products, see rejection reasons, and can edit/resubmit rejected products; editing an approved product saves visible changes without re-review.
+- Seller dashboard shows server-computed total sales and net earnings (fixed 10% PixelMart platform fee); do not compute commission or payouts on the client.
+- Categories are created/managed by Admin only; Sellers select one existing primary category.
+- Tags are optional and searchable; Admin can moderate inappropriate/misleading tags.
+- Discount price (optional) must be lower than regular price; no discount scheduling/expiry in MVP.
+- One required thumbnail, optional multiple preview images, and multiple private downloadable files per product.
+- Do not add demo videos, live demo links, or client-only permission checks as a substitute for backend enforcement.
 
 ## 6. UI & Styling Rules
 - Use Tailwind CSS utility classes consistently.
