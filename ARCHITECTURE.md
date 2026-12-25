@@ -9,7 +9,7 @@ The client is responsible for UI, routing, form interactions, session-aware UX, 
 - **Framework:** Next.js (App Router)
 - **Language:** TypeScript (throughout)
 - **Styling:** Tailwind CSS
-- **UI Components:** shadcn/ui (reusable primitives, Tailwind-based)
+- **UI Components:** shadcn/ui (reusable primitives, Tailwind-based); visual tokens and component styling are defined in `DESIGN.md`
 - **Authentication:** Better Auth (session-based, no email verification)
 - **Payments:** Stripe Test Mode (checkout initiated via backend)
 - **API:** REST (JSON) to `pixelmart-server`, base path `/api/v1`

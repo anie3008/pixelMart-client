@@ -7,7 +7,7 @@ Follow these rules to keep the frontend simple, consistent, and aligned with the
 ## 2. Tech & Project Constraints
 - **Framework:** Next.js (App Router) + **TypeScript**.
 - **Styling:** Tailwind CSS.
-- **UI primitives:** shadcn/ui.
+- **UI primitives:** shadcn/ui; follow `DESIGN.md` for colors, typography, spacing, and component styling.
 - **Auth:** Better Auth **session-based** only.
 - **API:** REST calls to `pixelmart-server` (separate repo).
 - **Payments:** Stripe Test Mode via backend checkout endpoints.
