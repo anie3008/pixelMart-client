@@ -12,7 +12,10 @@ const roleActions = {
 } as const;
 
 const roleLinks: Record<UserRole, { href: string; label: string }[]> = {
-  buyer: [{ href: "/become-a-seller", label: "Become a Seller" }],
+  buyer: [
+    { href: "/customer/my-purchases", label: "My Purchases" },
+    { href: "/become-a-seller", label: "Become a Seller" },
+  ],
   seller: [
     { href: "/seller/products", label: "My Products" },
     { href: "/seller/products/new", label: "Add Product" },

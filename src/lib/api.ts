@@ -90,3 +90,56 @@ export async function apiRequest<T>(
     meta: success?.meta,
   };
 }
+
+function parseFilenameFromDisposition(header: string | null): string | null {
+  if (!header) return null;
+
+  const utf8Match = header.match(/filename\*\s*=\s*UTF-8''([^;]+)/i);
+  if (utf8Match) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim());
+    } catch {
+      // Fall back to the ASCII filename below.
+    }
+  }
+
+  const asciiMatch = header.match(/filename\s*=\s*"([^"]+)"/i);
+  return asciiMatch ? asciiMatch[1] : null;
+}
+
+export async function apiRequestBlob(
+  path: string,
+  options: RequestInit = {},
+): Promise<{ blob: Blob; filename: string | null }> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      credentials: "include",
+    });
+  } catch {
+    throw new ApiError(
+      "Could not reach the server. Check your connection and try again.",
+      0,
+    );
+  }
+
+  if (!response.ok) {
+    const payload = await readPayload(response);
+    const failure = isRecord(payload) ? (payload as ApiFailure) : null;
+    throw new ApiError(
+      failure?.error?.message ||
+        failure?.message ||
+        `Request failed (${response.status}). Please try again.`,
+      response.status,
+      failure?.error?.code,
+    );
+  }
+
+  return {
+    blob: await response.blob(),
+    filename: parseFilenameFromDisposition(
+      response.headers.get("Content-Disposition"),
+    ),
+  };
+}
