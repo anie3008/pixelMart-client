@@ -33,6 +33,8 @@ export interface PublicProduct {
   previewImages: ProductImage[];
   files: ProductFile[];
   seller: PublicProductSeller | null;
+  averageRating: number;
+  reviewCount: number;
   createdAt: string;
   updatedAt: string;
 }

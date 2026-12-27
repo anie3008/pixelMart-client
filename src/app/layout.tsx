@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body className={`${dmSans.variable} ${instrumentSerif.variable}`}>
         <SiteHeader />
         <div className="site-main">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

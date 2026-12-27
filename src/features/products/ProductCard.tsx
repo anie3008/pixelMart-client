@@ -58,6 +58,20 @@ export function ProductCard({ product }: ProductCardProps) {
               : "Seller unavailable"}
           </p>
 
+          <p className="product-card-rating">
+            {product.reviewCount > 0 ? (
+              <>
+                <span aria-hidden="true">★</span>{" "}
+                <strong>{product.averageRating.toFixed(1)}</strong>{" "}
+                <span>
+                  ({product.reviewCount} {product.reviewCount === 1 ? "review" : "reviews"})
+                </span>
+              </>
+            ) : (
+              <span>No reviews yet</span>
+            )}
+          </p>
+
           <div className="product-card-price-row">
             <span className="product-card-price">
               {formatPrice(displayPrice, product.currency)}
@@ -76,6 +90,12 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <div className="product-card-footer">
         <AddToCartButton productId={product.id} />
+        <Link
+          href={`/products/${encodeURIComponent(product.slug)}`}
+          className="table-view product-card-details-link"
+        >
+          View details
+        </Link>
       </div>
     </article>
   );

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { MarketplaceSearch } from "@/features/search/MarketplaceSearch";
 import { ProductCard } from "@/features/products/ProductCard";
 import { Pagination } from "@/features/products/Pagination";
 import { listPublicCategories, listPublicProducts } from "@/features/products/productApi";
@@ -258,16 +259,15 @@ export function ProductsPageContent() {
           </div>
 
           <div className="catalog-filter-group">
-            <label className="field-label" htmlFor="product-search">Search</label>
-            <input
+            <MarketplaceSearch
               id="product-search"
-              type="search"
-              className="field-input"
-              placeholder="Search by title, description, or tag"
               value={searchInput}
-              onChange={(event) => setSearchInput(event.target.value)}
+              onChange={setSearchInput}
+              onSubmit={(keyword) => updateFilters({ search: keyword })}
+              placeholder="Search name, description, tag, or store..."
+              hint="Results update automatically."
+              showButton={false}
             />
-            <p className="field-hint">Results update automatically.</p>
           </div>
 
           <div className="catalog-filter-group">
@@ -349,7 +349,9 @@ export function ProductsPageContent() {
         <section className="catalog-results" aria-labelledby="products-heading">
           <div className="catalog-results-bar">
             <div>
-              <h2 className="catalog-results-title" id="products-heading">Products</h2>
+              <h2 className="catalog-results-title" id="products-heading">
+                {filters.search ? `Results for “${filters.search}”` : "Products"}
+              </h2>
               <p className="field-hint" aria-live="polite">{resultLabel}</p>
             </div>
             <div className="catalog-sort">
@@ -391,9 +393,11 @@ export function ProductsPageContent() {
             <div className="surface empty-state">
               <p className="empty-state-title">No products found</p>
               <p className="field-hint">
-                {hasActiveFilters
-                  ? "Try adjusting your search or filters."
-                  : "No approved products are available yet. Check back soon."}
+                {filters.search
+                  ? `No products match “${filters.search}”. Try a different keyword or adjust your filters.`
+                  : hasActiveFilters
+                    ? "Try adjusting your filters."
+                    : "No approved products are available yet. Check back soon."}
               </p>
               {hasActiveFilters ? (
                 <button type="button" className="button-secondary surface-action" onClick={clearFilters}>
