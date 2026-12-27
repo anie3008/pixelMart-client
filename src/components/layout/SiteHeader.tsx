@@ -13,6 +13,7 @@ const roleActions = {
 
 const roleLinks: Record<UserRole, { href: string; label: string }[]> = {
   buyer: [
+    { href: "/cart", label: "Cart" },
     { href: "/customer/my-purchases", label: "My Purchases" },
     { href: "/become-a-seller", label: "Become a Seller" },
   ],

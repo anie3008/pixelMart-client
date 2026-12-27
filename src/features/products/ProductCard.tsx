@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { AddToCartButton } from "@/features/cart/AddToCartButton";
 import { formatPrice } from "@/lib/utils";
 import type { PublicProduct } from "@/types/product";
 
@@ -72,6 +73,10 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
       </Link>
+
+      <div className="product-card-footer">
+        <AddToCartButton productId={product.id} />
+      </div>
     </article>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ApiError } from "@/lib/api";
 import { formatDate, formatFileSize, formatPrice, fileTypeLabel, getErrorMessage } from "@/lib/utils";
+import { AddToCartButton } from "@/features/cart/AddToCartButton";
 import { getPublicProductBySlug } from "@/features/products/productApi";
 import { ProductGallery } from "@/features/products/ProductGallery";
 import type { PublicProduct } from "@/types/product";
@@ -134,6 +135,14 @@ export function ProductDetailsContent({ slug }: ProductDetailsContentProps) {
             </p>
           ) : null}
 
+          <div className="product-detail-actions">
+            <AddToCartButton productId={product.id} />
+            <p className="field-hint">
+              Adds this product to your cart. You can review everything before
+              checking out.
+            </p>
+          </div>
+
           <div className="product-detail-section">
             <h2 className="product-detail-label">Description</h2>
             <p className="product-detail-description">{product.description}</p>
@@ -166,10 +175,6 @@ export function ProductDetailsContent({ slug }: ProductDetailsContentProps) {
               <dd className="tabular-nums">{formatDate(product.updatedAt)}</dd>
             </div>
           </dl>
-
-          <p className="field-hint product-detail-note">
-            Purchasing and downloads will be available in a future update.
-          </p>
         </div>
       </div>
 
