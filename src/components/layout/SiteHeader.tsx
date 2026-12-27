@@ -59,8 +59,8 @@ export function SiteHeader() {
 
         <nav className="nav" aria-label="Primary">
           <Link
-            href="/"
-            className={`nav-link ${pathname === "/" ? "nav-link-active" : ""}`}
+            href="/products"
+            className={`nav-link ${pathname === "/products" || pathname.startsWith("/products/") ? "nav-link-active" : ""}`}
           >
             Marketplace
           </Link>

@@ -30,6 +30,7 @@ type ApiFailure = {
 export type ApiResult<T> = {
   data: T;
   message?: string;
+  meta?: unknown;
 };
 
 async function readPayload(response: Response): Promise<unknown> {
@@ -78,9 +79,10 @@ export async function apiRequest<T>(
     throw new ApiError(message, response.status, failure?.error?.code);
   }
 
-  const success = payload as ApiSuccess<T> | null;
+  const success = payload as (ApiSuccess<T> & { meta?: unknown }) | null;
   return {
     data: success?.data as T,
     message: success?.message,
+    meta: success?.meta,
   };
 }
