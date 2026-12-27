@@ -1,9 +1,24 @@
 import type { Metadata } from "next";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import "./globals.css";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "PixelMart",
-  description: "PixelMart",
+  description: "A marketplace for digital goods made by independent creators.",
 };
 
 export default function RootLayout({
@@ -13,7 +28,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={`${dmSans.variable} ${instrumentSerif.variable}`}>
+        <SiteHeader />
+        <div className="site-main">{children}</div>
+      </body>
     </html>
   );
 }
