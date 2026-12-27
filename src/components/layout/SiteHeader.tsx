@@ -13,7 +13,10 @@ const roleActions = {
 
 const roleLinks: Record<UserRole, { href: string; label: string }[]> = {
   buyer: [{ href: "/become-a-seller", label: "Become a Seller" }],
-  seller: [],
+  seller: [
+    { href: "/seller/products", label: "My Products" },
+    { href: "/seller/products/new", label: "Add Product" },
+  ],
   admin: [{ href: "/admin/categories", label: "Categories" }],
 };
 
@@ -38,6 +41,11 @@ export function SiteHeader() {
   const role = getUserRole(user);
   const roleAction = roleActions[role];
   const userLabel = user?.name || user?.email || null;
+  const isNavActive = (href: string) =>
+    pathname === href ||
+    (href === "/seller/products" &&
+      pathname.startsWith("/seller/products/") &&
+      pathname !== "/seller/products/new");
 
   return (
     <header className="site-header">
@@ -81,7 +89,7 @@ export function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`nav-link ${pathname === link.href ? "nav-link-active" : ""}`}
+                  className={`nav-link ${isNavActive(link.href) ? "nav-link-active" : ""}`}
                 >
                   {link.label}
                 </Link>
