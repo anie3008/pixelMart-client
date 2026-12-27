@@ -17,7 +17,10 @@ const roleLinks: Record<UserRole, { href: string; label: string }[]> = {
     { href: "/seller/products", label: "My Products" },
     { href: "/seller/products/new", label: "Add Product" },
   ],
-  admin: [{ href: "/admin/categories", label: "Categories" }],
+  admin: [
+    { href: "/admin/products", label: "Products" },
+    { href: "/admin/categories", label: "Categories" },
+  ],
 };
 
 export function SiteHeader() {
@@ -45,7 +48,8 @@ export function SiteHeader() {
     pathname === href ||
     (href === "/seller/products" &&
       pathname.startsWith("/seller/products/") &&
-      pathname !== "/seller/products/new");
+      pathname !== "/seller/products/new") ||
+    (href === "/admin/products" && pathname.startsWith("/admin/products/"));
 
   return (
     <header className="site-header">
