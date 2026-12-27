@@ -129,6 +129,13 @@ Usage rules:
 - **Secondary destructive action (`.button-danger`):** white surface, `--error` text/border, `--error-bg` hover; same 48px height and 4px radius as other buttons.
 - **Details layout:** `.admin-layout` two-column grid (`1fr` + `380px`) collapsing to one column at `<=960px`; `.detail-grid` for label/value pairs with `overflow-wrap: anywhere` on user-supplied text.
 
+### Category management & dialogs
+- **Row actions (`.table-actions`):** inline text buttons using `.table-view` (`--moss`) for primary actions and `.table-view-danger` (`--error`, underline on hover) for destructive actions; 16px gap, right-aligned.
+- **Form actions (`.form-actions`):** flex row of `.button-primary` / `.button-secondary` controls (`flex: 1 1 140px`) so a single button fills the form width and two buttons share it evenly.
+- **Optional field labels (`.field-optional`):** muted, regular-weight suffix on labels.
+- **Confirmation dialog (`.dialog-backdrop`, `.dialog`):** `rgba(30, 36, 34, 0.4)` scrim, `#FCFCFA` surface, 1px `--line` border, 4px radius, `28px` padding, `440px` max width; Instrument Serif `.dialog-title`, `.dialog-copy`, `.dialog-actions` with Cancel (`.button-secondary`, focused on open) and destructive confirm (`.button-danger`). Escape and backdrop click close the dialog when not submitting.
+- **Slug values (`.category-slug`):** muted 14px text with `overflow-wrap: anywhere`; no extra monospace font.
+
 **Shared visual rules for all next features:** reuse these classes and tokens instead of inventing new colors or radii; keep loading, error, empty, and success states visible; keep controls keyboard-focusable with the existing moss focus outline.
 
 ## 5. Accessibility & UX

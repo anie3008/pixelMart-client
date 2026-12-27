@@ -14,7 +14,7 @@ const roleActions = {
 const roleLinks: Record<UserRole, { href: string; label: string }[]> = {
   buyer: [{ href: "/become-a-seller", label: "Become a Seller" }],
   seller: [],
-  admin: [],
+  admin: [{ href: "/admin/categories", label: "Categories" }],
 };
 
 export function SiteHeader() {
