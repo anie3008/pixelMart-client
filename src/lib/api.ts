@@ -1,0 +1,86 @@
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code?: string;
+
+  constructor(message: string, status: number, code?: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+  }
+}
+
+type ApiSuccess<T> = {
+  success: true;
+  data: T;
+  message?: string;
+};
+
+type ApiFailure = {
+  success?: false;
+  message?: string;
+  error?: {
+    code?: string;
+    message?: string;
+  };
+};
+
+export type ApiResult<T> = {
+  data: T;
+  message?: string;
+};
+
+async function readPayload(response: Response): Promise<unknown> {
+  try {
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+export async function apiRequest<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<ApiResult<T>> {
+  const headers = new Headers(options.headers);
+  if (options.body !== undefined && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers,
+      credentials: "include",
+    });
+  } catch {
+    throw new ApiError(
+      "Could not reach the server. Check your connection and try again.",
+      0,
+    );
+  }
+
+  const payload = await readPayload(response);
+  const failure = isRecord(payload) ? (payload as ApiFailure) : null;
+
+  if (!response.ok || failure?.success === false) {
+    const message =
+      failure?.error?.message ||
+      failure?.message ||
+      `Request failed (${response.status}). Please try again.`;
+    throw new ApiError(message, response.status, failure?.error?.code);
+  }
+
+  const success = payload as ApiSuccess<T> | null;
+  return {
+    data: success?.data as T,
+    message: success?.message,
+  };
+}

@@ -3,13 +3,19 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { authClient, getUserRole } from "@/lib/auth-client";
+import { authClient, getUserRole, type UserRole } from "@/lib/auth-client";
 
 const roleActions = {
   buyer: { href: "/dashboard", label: "Dashboard" },
   seller: { href: "/seller/dashboard", label: "Seller dashboard" },
-  admin: { href: "/admin", label: "Admin" },
+  admin: { href: "/admin/seller-applications", label: "Applications" },
 } as const;
+
+const roleLinks: Record<UserRole, { href: string; label: string }[]> = {
+  buyer: [{ href: "/become-a-seller", label: "Become a Seller" }],
+  seller: [],
+  admin: [],
+};
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -71,6 +77,15 @@ export function SiteHeader() {
               >
                 {roleAction.label}
               </Link>
+              {roleLinks[role].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link ${pathname === link.href ? "nav-link-active" : ""}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
               <span className="nav-user" title={userLabel ?? undefined}>
                 <span className="nav-user-name">{userLabel}</span>
                 <span className="nav-role">{role}</span>

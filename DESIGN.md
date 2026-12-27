@@ -116,7 +116,20 @@ Usage rules:
 ### Guards / loading
 - `GuestOnly` redirects authenticated users away from auth pages.
 - `RequireAuth` redirects unauthenticated users to `/login` (frontend UX guard only).
-- Loading/redirect states use `.loading-page` with a small moss pulse dot.
+- `RequireRole` composes session + role checks for role-specific pages (buyer/seller/admin); role checks are UX only.
+- Loading/redirect states use `.loading-page` / `.loading-block` with a small moss pulse dot.
+
+### Feature pages (seller application workflow)
+- **Container:** `.page-container` (max-width `1120px`, `48px 24px 80px` padding) with `.page-header` (Instrument Serif `.page-title`, `.page-subtitle`).
+- **Surface:** `.surface` = `#FCFCFA` fill, 1px `--line` border, 4px radius, `32px` padding; `.surface-header`, `.surface-title`, `.surface-copy`.
+- **Forms:** reuse `.auth-form`, `.field`, `.field-label`, `.field-input`; `.field-textarea` extends inputs for multi-line text. Feedback banners (`.form-feedback-*`) appear at the top of the form/section.
+- **Status badges (`.status-badge`):** `pending` uses `--moss-soft` + `--moss-dark`, `approved` uses `--success-bg` + `--success`, `rejected` uses `--error-bg` + `--error`; 6px radius, 12px medium text.
+- **Filters (`.filter-bar`, `.filter-chip`):** 36px chips with 4px radius; active chip uses moss fill/light text, inactive uses white fill with `#CFD8D3` border.
+- **Tables (`.table-wrap`, `.data-table`):** horizontal scroll wrapper, `--paper` header row with 12px uppercase `--muted` labels, 1px `--line` row dividers, right-aligned text action column, selected row uses `--moss-soft`. Use `tabular-nums` for dates, prices, counts.
+- **Secondary destructive action (`.button-danger`):** white surface, `--error` text/border, `--error-bg` hover; same 48px height and 4px radius as other buttons.
+- **Details layout:** `.admin-layout` two-column grid (`1fr` + `380px`) collapsing to one column at `<=960px`; `.detail-grid` for label/value pairs with `overflow-wrap: anywhere` on user-supplied text.
+
+**Shared visual rules for all next features:** reuse these classes and tokens instead of inventing new colors or radii; keep loading, error, empty, and success states visible; keep controls keyboard-focusable with the existing moss focus outline.
 
 ## 5. Accessibility & UX
 
