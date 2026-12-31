@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --paper: #fafaf7;
   --ink: #1e2422;
   --moss: #2e6b5a;
@@ -223,7 +223,9 @@ svg {
 .marketplace-search-button:focus-visible,
 .product-card-details-link:focus-visible,
 .creator-link:focus-visible,
-.review-product:focus-visible {
+.review-product:focus-visible,
+.ai-prompt-chip:focus-visible,
+.ai-finder-submit:focus-visible {
   outline: 2px solid var(--moss);
   outline-offset: 2px;
 }
@@ -3219,3 +3221,128 @@ svg {
     transform: none;
   }
 }
+
+/* AI Product Finder */
+.ai-finder-header {
+  max-width: 760px;
+}
+
+.ai-finder-panel {
+  display: grid;
+  gap: 24px;
+}
+
+.ai-finder-form {
+  display: grid;
+  gap: 10px;
+}
+
+.ai-finder-input {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.ai-finder-form-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ai-finder-submit {
+  min-width: 180px;
+}
+
+.ai-finder-prompts {
+  display: grid;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.ai-finder-prompt-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ai-prompt-chip {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  background: #ffffff;
+  border: 1px solid #cfd8d3;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ai-prompt-chip:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: #9aaaa3;
+  background: #fafaf7;
+}
+
+.ai-prompt-chip:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.ai-finder-state {
+  margin-top: 24px;
+}
+
+.ai-finder-results {
+  margin-top: 32px;
+}
+
+.ai-recommendation-grid {
+  align-items: stretch;
+}
+
+.ai-recommendation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ai-recommendation-reason {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--moss);
+  background: #fcfcfa;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.ai-recommendation-reason-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--moss);
+  margin-bottom: 4px;
+}
+
+.ai-recommendation-reason-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .ai-finder-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ai-finder-submit {
+    width: 100%;
+  }
+}
+

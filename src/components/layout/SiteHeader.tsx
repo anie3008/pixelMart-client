@@ -80,6 +80,12 @@ export function SiteHeader() {
           >
             Marketplace
           </Link>
+          <Link
+            href="/ai-recommendations"
+            className={`nav-link ${pathname === "/ai-recommendations" ? "nav-link-active" : ""}`}
+          >
+            AI Finder
+          </Link>
 
           {isPending ? (
             <span className="nav-link" aria-live="polite">
